@@ -1,0 +1,38 @@
+SCORM VIDEO DONGUSU - KOLAY KURULUM
+
+Bu eklenti bir eğitim videosunu açtığında videoları otomatik oynatmayı ve tamamlanan videodan sonra sıradaki videoya geçmeyi dener.
+
+ÇALIŞMA MANTIĞI
+
+Bir videoyu bir kere açtığınızda eklenti diğer videoları otomatik olarak izleyip geçmeye çalışır.
+Geçilemeyen videolarda 40× hız seçilebilir.
+Geçilebilen videolarda 2× hız seçilebilir.
+Hız menüsünden istediğiniz değeri kendiniz seçebilirsiniz.
+
+1. ZIP dosyasına sağ tıklayın ve "Tümünü ayıkla" seçeneğine basın.
+
+2. Chrome'u açın ve adres çubuğuna şunu yazın:
+
+chrome://extensions
+
+3. Sağ üstten "Geliştirici modu"nu açın.
+
+4. Sol üstte "Paketlenmemiş öğe yükle" düğmesine basın.
+
+5. ZIP'ten çıkardığınız "scorm-video-loop" klasörünü seçin. İçinde manifest.json dosyası görünmelidir.
+
+6. Eğitim sitesindeki video sekmesine dönüp Ctrl+R ile sayfayı yenileyin.
+
+7. Chrome'un sağ üstündeki yapboz simgesine basın. SCORM Hız Ayarı eklentisini sabitleyin.
+
+8. Eklenti simgesine basın. Otomatik akış için "Çalıştır" düğmesine basın.
+
+9. Aynı menüden 1×, 2×, 4×, 8×, 10×, 20× veya 40× hız seçin.
+
+10. Otomasyonu durdurmak için aynı menüden "Durdur" düğmesine basın.
+
+Güncelleme yüklemek için chrome://extensions sayfasına dönüp eklenti kartındaki yenileme simgesine basın. Sonra eğitim sekmesini yenileyin.
+
+ÖNEMLİ
+
+Arkadaşlarınıza ZIP dosyasının tamamını gönderin. ZIP dosyasını doğrudan Chrome'a seçmeyin. Önce ZIP'i çıkartın, sonra çıkan scorm-video-loop klasörünü seçin.

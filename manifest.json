@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "SCORM Video Döngüsü",
+  "version": "1.9.0",
+  "description": "SCORM eğitim videoları bittiğinde oynatmayı tekrar başlatır.",
+  "content_scripts": [
+    {
+      "matches": ["https://medianew.vidobu.com/*"],
+      "js": ["answer-bridge.js"],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://boschakademi.vidobu.com/*",
+        "https://medianew.vidobu.com/*"
+      ],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage"],
+  "background": { "service_worker": "answer.js" },
+  "action": {
+    "default_title": "SCORM Hız Ayarı",
+    "default_popup": "popup.html"
+  }
+}

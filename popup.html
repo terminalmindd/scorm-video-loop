@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCORM Hız Ayarı</title>
+  <style>
+    body { width: 280px; margin: 0; padding: 16px; font: 14px system-ui, sans-serif; color: #172033; }
+    h1 { font-size: 15px; margin: 0 0 12px; }
+    .speeds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .controls { display: flex; gap: 8px; margin-bottom: 12px; }
+    .controls button { font-weight: 600; }
+    .controls button[aria-pressed="true"] { color: white; background: #3157c9; border-color: #3157c9; }
+    button { flex: 1; padding: 9px 0; border: 1px solid #bbc5d5; border-radius: 8px; background: white; cursor: pointer; font: inherit; }
+    button[aria-pressed="true"] { color: white; background: #3157c9; border-color: #3157c9; }
+  </style>
+</head>
+<body>
+  <h1>Oynatma hızı</h1>
+  <div class="controls">
+    <button type="button" data-enabled="true">Çalıştır</button>
+    <button type="button" data-enabled="false">Durdur</button>
+  </div>
+  <div class="speeds">
+    <button type="button" data-speed="1">1×</button>
+    <button type="button" data-speed="2">2×</button>
+    <button type="button" data-speed="4">4×</button>
+    <button type="button" data-speed="8">8×</button>
+    <button type="button" data-speed="10">10×</button>
+    <button type="button" data-speed="20">20×</button>
+    <button type="button" data-speed="40">40×</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

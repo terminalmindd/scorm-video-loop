@@ -1,0 +1,58 @@
+SCORM VIDEO DONGUSU - KOLAY KURULUM
+
+Bu dosya bilgisayardan fazla anlamayan kişiler icindir.
+
+1) ZIP DOSYASINI AC
+
+ZIP dosyasina sag tikla.
+"Tumunu ayikla" secenegine bas.
+Acilan pencerede "Ayikla" butonuna bas.
+
+2) CHROME'U AC
+
+Google Chrome'u ac.
+Adres cubuguna sunu yaz ve Enter'a bas:
+
+chrome://extensions
+
+3) GELISTIRICI MODUNU AC
+
+Sayfanin sag ust kosesindeki "Gelistirici modu" dugmesine bas.
+
+4) KLASORU YUKLE
+
+Sol ustte "Paketlenmemis oge yukle" dugmesine bas.
+Az once ZIP'ten cikardigin klasoru sec.
+
+Secilecek klasorun icinde su dosyalar gorunmelidir:
+
+manifest.json
+content.js
+answer.js
+
+Klasoru sectikten sonra eklenti Chrome'a eklenir.
+
+5) EGITIM SAYFASINI YENILE
+
+Egitim sitesinin acik oldugu sekmeye don.
+Ctrl ve R tuslarina ayni anda bas.
+
+6) HIZI SEC
+
+Chrome'un sag ustundeki yapboz parcasina bas.
+SCORM HÄ±z AyarÄ± eklentisini bul ve yanindaki sabitleme simgesine bas.
+Eklenti simgesine basinca 1x, 2x, 4x, 10x ve 20x secenekleri gorunur.
+
+Ses icin once 1x veya 2x kullan.
+10x ve 20x hizlarda ses kesik kesik gelebilir.
+
+SORUN OLURSA
+
+Eklentiler sayfasina don.
+SCORM Video Dongusu kartindaki yenileme simgesine bas.
+Sonra egitim sekmesini tekrar yenile.
+
+ZIP DOSYASINI GONDERIRKEN
+
+Arkadaslarina ZIP dosyasinin tamamini gonder.
+ZIP'i acmadan Chrome'a yuklemeye calismasinlar.

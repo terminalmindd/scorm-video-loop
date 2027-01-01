@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Oyun Modu ekibinin canlı ofis ve görev durumu panosu.">
+  <title>Codex Ekip Ofisi - canlı iş takibi</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    :root{color-scheme:dark;--ink:#edf3f5;--muted:#9cabb5;--line:#34434b;--mint:#83e1bf;--sky:#91d6e8;--gold:#edc984}
+    *{box-sizing:border-box}
+    body{margin:0;min-width:320px;background:radial-gradient(ellipse at 78% 0%,#233847 0,transparent 34%),#0b1218;color:var(--ink);font:15px/1.5 "Segoe UI",Inter,system-ui,sans-serif}
+    .app-shell{width:min(1280px,100%);margin:0 auto;padding:0 34px}
+    .topbar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff18}
+    .brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1.3px}
+    .brand-icon{display:grid;grid-template-columns:repeat(2,8px);gap:3px;transform:rotate(-8deg)}
+    .brand-icon i{width:8px;height:8px;border-radius:2px;background:var(--mint);box-shadow:0 0 10px #83e1bf55}
+    .brand-icon i:nth-child(2),.brand-icon i:nth-child(3){opacity:.56}
+    .brand-name span{color:var(--sky)}
+    .local-tag{padding:2px 7px;border:1px solid #54716f;border-radius:999px;color:#b7dfd2;font-size:9px;letter-spacing:1px}
+    .connection{display:flex;align-items:center;gap:9px;color:#c2ced2;font-size:12px;font-variant-numeric:tabular-nums}
+    .connection-dot,.footer-pulse,.floor-live{width:8px;height:8px;flex:none;border-radius:50%;background:var(--mint);box-shadow:0 0 12px #83e1bf99;animation:office-pulse 1.8s ease-in-out infinite}
+    .connection[data-state="offline"] .connection-dot{background:#ef8b7f;box-shadow:0 0 10px #ef8b7f88}
+    .connection-divider{height:16px;width:1px;background:#ffffff2a}
+    .welcome-row{display:grid;grid-template-columns:minmax(0,1fr) 290px;align-items:center;gap:42px;padding:46px 0 36px}
+    .eyebrow{margin:0 0 10px;color:#a8c2c7;font-size:10px;font-weight:750;letter-spacing:1.8px}
+    .eyebrow-mark{display:inline-block;width:17px;height:2px;margin:0 8px 3px 0;background:var(--mint)}
+    h1{margin:0;font-size:clamp(34px,5vw,54px);font-weight:650;letter-spacing:-1.8px;line-height:1.08}
+    .headline-muted{color:#a8b8c2;font-weight:350}
+    .welcome-description{max-width:670px;margin:16px 0 0;color:#b0bdc4;font-size:15px}
+    .assignment-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center;margin:0 0 34px;padding:18px 20px;border:1px solid #ffffff20;border-radius:13px;background:linear-gradient(135deg,#182730,#111a20);box-shadow:0 12px 32px #0002}
+    .assignment-kicker{margin:0 0 5px;color:#8fd9bd;font-size:9px;font-weight:800;letter-spacing:1.5px}
+    .assignment-title{margin:0;color:#f0f5f4;font-size:clamp(17px,2vw,22px);font-weight:650;line-height:1.25}
+    .assignment-detail{margin:6px 0 0;color:#aebdc4;font-size:12px}
+    .assignment-meta{display:flex;align-items:center;gap:10px;justify-self:end;color:#9db0b4;font-size:10px;text-align:right}
+    .assignment-status{padding:6px 10px;border:1px solid #507362;border-radius:999px;background:#1b382d;color:#9ce0be;font-weight:750;white-space:nowrap}
+    .assignment-status[data-status="waiting"]{border-color:#53616a;background:#202b32;color:#c4cdd1}
+    .assignment-status[data-status="done"]{border-color:#786746;background:#342c1e;color:#e9ce93}
+    .assignment-status[data-status="blocked"]{border-color:#80534d;background:#38221f;color:#f0a79d}
+    .assignment-updated{display:block;margin-top:5px;color:#81949b}
+    .history-section{margin:2px 0 28px}
+    .history-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+    .history-item{padding:13px 15px;border:1px solid #ffffff18;border-radius:10px;background:#121d24}
+    .history-item strong{display:block;color:#dce8e6;font-size:11px;line-height:1.4}
+    .history-item p{margin:5px 0 0;color:#94a5aa;font-size:10px;line-height:1.4}
+    .history-item time{display:block;margin-top:8px;color:#73868d;font-size:9px}
+    .history-empty{margin:0;padding:13px 15px;border:1px dashed #ffffff28;border-radius:10px;color:#94a5aa;font-size:11px}
+    .overview{padding:18px 20px;border:1px solid #ffffff1c;border-radius:13px;background:linear-gradient(145deg,#1a2932eF,#101922f2);box-shadow:0 18px 45px #0003}
+    .overview-heading,.overview-stats{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .overview-heading{color:#aebdc4;font-size:10px;font-weight:750;letter-spacing:1.4px}
+    .overview-sun{color:var(--gold);font-size:18px}
+    .overview-number{margin-top:5px;font-size:38px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+    .overview-caption{color:var(--muted);font-size:12px}
+    .overview-rule{height:5px;margin:15px 0 11px;overflow:hidden;border-radius:5px;background:#ffffff15}
+    .overview-rule span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .35s ease}
+    .overview-stats{justify-content:flex-start;flex-wrap:wrap;color:#bdc9ce;font-size:11px}
+    .overview-stats span{display:inline-flex;align-items:center;gap:5px}
+    .mini-dot{width:7px;height:7px;border-radius:50%}.active-dot{background:var(--sky)}.done-dot{background:var(--mint)}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 15px}
+    .section-heading .eyebrow{margin-bottom:3px}
+    .room-number{color:#91a2a9}
+    .section-heading h2{margin:0;font-size:22px;font-weight:620;letter-spacing:-.4px}
+    .refresh-note{margin:0;color:#aab8bc;font-size:12px}
+    .refresh-symbol{display:inline-block;margin-right:5px;color:var(--mint);font-size:16px}
+    .office-room{position:relative;isolation:isolate;min-height:390px;overflow:hidden;padding:20px 22px 18px;border:1px solid #9caeaa4a;border-radius:16px;background:linear-gradient(to bottom,#d8d2c0 0%,#c4c0ae 58%,#48575b 58%,#26363c 100%);box-shadow:0 22px 55px #0004}
+    .office-room:before{position:absolute;z-index:-1;inset:0 0 42% 0;content:"";background:linear-gradient(90deg,transparent 49.7%,#8b918d55 50%,transparent 50.3%),linear-gradient(#ffffff12 1px,transparent 1px);background-size:100% 100%,100% 42px;pointer-events:none}
+    .room-top{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+    .window-row{display:flex;width:min(245px,100%);height:50px;overflow:hidden;border:5px solid #77898c;border-radius:5px;background:#b2d5d3;box-shadow:inset 0 0 0 2px #e4e5d8,0 3px 8px #26323830}
+    .window-row span{position:relative;flex:1;border-right:3px solid #718387;background:linear-gradient(145deg,#c4e1db,#93bdc1)}
+    .window-row span:nth-child(2n){background:linear-gradient(145deg,#b8d7d2,#a6c4c6)}
+    .window-row span:last-child{border:0}
+    .room-sign{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #73644d;border-radius:5px;background:#f1e7d1;color:#453c30;box-shadow:0 3px 8px #0002;font-size:10px;font-weight:800;letter-spacing:1px;white-space:nowrap}
+    .sign-mark{display:grid;width:19px;height:19px;place-items:center;border-radius:4px;background:#405a58;color:#f5efdf;font-size:11px}
+    .room-clock{justify-self:end;display:flex;align-items:center;gap:7px;color:#34474b;font-size:10px;font-weight:750;letter-spacing:.7px}
+    .clock-face{position:relative;width:24px;height:24px;border:2px solid #607477;border-radius:50%;background:#eef0e6}
+    .clock-face:before,.clock-face:after{position:absolute;left:10px;top:4px;width:1px;height:7px;content:"";background:#42595d;transform-origin:bottom}
+    .clock-face:after{transform:rotate(115deg)}
+    .room-decor{position:absolute;z-index:1;bottom:43px;width:38px;height:100px;pointer-events:none}
+    .plant-left{left:16px}.plant-right{right:16px;transform:scaleX(-1)}
+    .decor-plant i{position:absolute;bottom:29px;left:14px;width:14px;height:42px;border-radius:100% 0 100% 0;background:#547c66;transform-origin:bottom}
+    .decor-plant i:nth-child(1){transform:rotate(-38deg)}.decor-plant i:nth-child(2){transform:rotate(3deg);height:52px;background:#668b70}.decor-plant i:nth-child(3){transform:rotate(39deg);height:38px;background:#466c5b}
+    .decor-plant b{position:absolute;bottom:0;left:5px;width:30px;height:30px;border-radius:3px 3px 10px 10px;background:#b7795d;box-shadow:inset 0 4px #d49b73}
+    .floor-label{position:absolute;z-index:1;bottom:14px;color:#d5dfdc;font-size:9px;font-weight:700;letter-spacing:1px}
+    .floor-label-left{left:18px}.floor-label-left span{margin-left:5px;color:#96aaa8}
+    .floor-label-right{right:18px;display:flex;align-items:center;gap:7px}
+    .floor-live{width:6px;height:6px}
+    .workstations{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));align-items:end;gap:15px;margin:42px 42px 39px}
+    .workstation{position:relative;min-width:0;overflow:hidden;padding:13px 14px 12px;border:1px solid #d8e2df66;border-radius:11px;background:linear-gradient(150deg,#17252beF,#111b22f5);box-shadow:0 9px 24px #10171955;animation:station-in .4s ease both;animation-delay:var(--seat-delay,0ms)}
+    .workstation:hover{border-color:#9bdac8aa;transform:translateY(-2px);transition:transform .2s,border-color .2s}
+    .station-art{position:relative;height:76px;margin:-4px -4px 10px;overflow:hidden;border-radius:7px;background:linear-gradient(180deg,#263c43 0%,#31484a 65%,#53645c 66%,#44554f 100%)}
+    .station-art:after{position:absolute;right:14px;top:10px;width:42px;height:28px;border:3px solid #d1d7c7;border-radius:3px;background:linear-gradient(135deg,#84c6ca,#b5d9c3);box-shadow:0 3px 7px #0005;content:""}
+    .station-shadow{position:absolute;bottom:0;left:10%;width:80%;height:14px;border-radius:50%;background:#17232255;filter:blur(5px)}
+    .person-figure{position:absolute;z-index:1;left:25%;bottom:8px;width:42px;height:58px}
+    .person-head{position:absolute;top:0;left:12px;display:grid;width:23px;height:23px;place-items:center;border:2px solid #e7d4b4;border-radius:50%;background:hsl(var(--seat-hue,166) 35% 48%);color:#fff;font-size:8px;font-weight:800}
+    .person-body{position:absolute;bottom:0;left:5px;width:38px;height:34px;border:2px solid #d8c9ab;border-radius:14px 14px 5px 5px;background:hsl(var(--seat-hue,166) 27% 39%)}
+    .person-arm{position:absolute;right:-5px;bottom:12px;width:26px;height:7px;border-radius:5px;background:#d8c9ab;transform:rotate(-12deg)}
+    .desk-furniture{position:absolute;z-index:2;right:10px;bottom:3px;width:58%;height:44px}
+    .desk-monitor{position:absolute;right:12px;top:0;width:46px;height:29px;border:3px solid #d9dfd4;border-radius:3px;background:#273a43;box-shadow:0 2px 8px #0005}
+    .desk-monitor i,.desk-monitor b{position:absolute;left:5px;right:5px;height:2px;background:#82c7c7}.desk-monitor i{top:6px}.desk-monitor b{top:12px;right:13px;opacity:.7}
+    .desk-monitor:after{position:absolute;left:18px;bottom:-7px;width:5px;height:6px;background:#cbd4c8;content:""}
+    .desk-top{position:absolute;right:0;bottom:8px;width:100%;height:5px;border-radius:3px;background:#cfaa78}
+    .desk-leg{position:absolute;bottom:0;width:4px;height:10px;background:#9b7957}.desk-leg-left{left:7px}.desk-leg-right{right:7px}
+    .desk-mug{position:absolute;right:4px;bottom:15px;width:8px;height:8px;border:1px solid #e2d5bb;border-radius:1px 1px 3px 3px;background:#b78669}
+    .worker-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .worker-identity{min-width:0}
+    .worker-name{overflow-wrap:anywhere;margin:0;color:#f0f5f4;font-size:16px;font-weight:700;line-height:1.25}
+    .worker-role{margin:3px 0 0;color:#b1c0c2;font-size:12px}
+    .worker-status{display:inline-flex;align-items:center;gap:5px;flex:none;padding:4px 7px;border:1px solid #4c6965;border-radius:999px;background:#1b3733;color:#a5e6cf;font-size:10px;font-weight:700}
+    .worker-status i{width:6px;height:6px;border-radius:50%;background:currentColor}
+    .worker-status.done{border-color:#4b755e;background:#203a2c;color:#a8e0b9}
+    .worker-status.waiting{border-color:#776343;background:#3a3020;color:#f0ce8b}
+    .worker-status.blocked{border-color:#80564d;background:#3a2827;color:#f0aaa0}
+    .worker-status.review{border-color:#526b89;background:#263346;color:#b5d4fa}
+    .worker-task-block{margin-top:14px;padding-top:11px;border-top:1px solid #ffffff17}
+    .field-label{display:block;margin-bottom:4px;color:#90aaa9;font-size:9px;font-weight:800;letter-spacing:1px}
+    .worker-task{margin:0;color:#f0f4f3;font-size:14px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+    .worker-detail{margin:5px 0 0;color:#b3c0c2;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+    .worker-progress-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-top:12px}
+    .worker-progress-row .field-label{margin:0;white-space:nowrap}
+    .worker-progress{height:5px;overflow:hidden;border-radius:5px;background:#ffffff20}
+    .worker-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#80dcb8,#8ed6e6);transition:width .35s ease}
+    .progress-value{color:#d5e4df;font-size:10px;font-variant-numeric:tabular-nums}
+    .roster-loading,.empty-state,.error-state{grid-column:1/-1;margin:10px;padding:22px;text-align:center;color:#293c3e;font-weight:600}
+    .source-note{margin:10px 0 24px;color:#93a4aa;font-size:11px}
+    .source-note code{padding:2px 5px;border:1px solid #ffffff18;border-radius:4px;background:#ffffff0a;color:#c0d8d2}
+    footer{display:flex;justify-content:space-between;gap:14px;padding:15px 0 22px;border-top:1px solid #ffffff1b;color:#9ba9ad;font-size:10px;letter-spacing:.4px}
+    footer i{padding:0 5px;color:var(--mint);font-style:normal}
+    footer>span:last-child{display:inline-flex;align-items:center;gap:7px}
+    .footer-pulse{width:6px;height:6px}
+    .toast{position:fixed;z-index:5;right:22px;bottom:20px;max-width:min(360px,calc(100vw - 32px));padding:12px 15px;border:1px solid #568a73;border-radius:9px;background:#183329;color:#d5f4e5;box-shadow:0 10px 30px #0005;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+    .toast.show{opacity:1;transform:translateY(0)}
+    @keyframes office-pulse{50%{opacity:.55;box-shadow:0 0 5px #83e1bf55}}
+    @keyframes station-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:760px){.app-shell{padding:0 20px}.welcome-row{grid-template-columns:1fr 250px;gap:22px}.workstations{margin-right:24px;margin-left:24px}.room-decor{opacity:.6}}
+    @media(max-width:590px){.app-shell{padding:0 15px}.topbar{min-height:62px;align-items:flex-start;justify-content:center;flex-direction:column;gap:5px;padding:9px 0}.connection{font-size:10px}.welcome-row{grid-template-columns:1fr;gap:20px;padding:32px 0 27px}.overview{max-width:none}.section-heading{align-items:flex-start;flex-direction:column;gap:7px}.office-room{padding:14px 12px 16px}.room-top{grid-template-columns:1fr auto;gap:8px}.window-row{height:39px;width:min(170px,100%)}.room-sign{grid-column:1/-1;grid-row:2;justify-self:center}.room-clock{grid-column:2;grid-row:1}.workstations{grid-template-columns:1fr;margin:24px 10px 38px}.room-decor{display:none}.floor-label{font-size:8px}.floor-label-left{left:12px}.floor-label-right{right:12px}.room-bottom{font-size:8px}footer{flex-direction:column;gap:7px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Ekip Ofisi ana sayfa">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">EKİP <span>OFİSİ</span></span>
+        <span class="local-tag">YEREL</span>
+      </a>
+      <div class="connection" id="connection" data-state="connecting" role="status" aria-live="polite" aria-atomic="true">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connectionLabel">Bağlanıyor</span>
+        <span class="connection-divider" aria-hidden="true"></span>
+        <span id="lastCheck">Durum bekleniyor</span>
+      </div>
+    </header>
+
+    <section class="welcome-row" aria-labelledby="pageTitle">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> EKİP OFİSİ · CANLI TAKİP</p>
+        <h1 id="pageTitle"><span id="projectName">Codex İş Takibi</span><br><span class="headline-muted">ekibin çalışma alanı.</span></h1>
+        <p class="welcome-description">Ekibin kimlerden oluştuğunu, kimin ne üzerinde çalıştığını ve işlerin durumunu anlık izleyin.</p>
+      </div>
+      <section class="overview" aria-labelledby="overviewTitle">
+        <div class="overview-heading"><span id="overviewTitle">OFİS ÖZETİ</span><span class="overview-sun" aria-hidden="true">✳</span></div>
+        <div class="overview-number" id="summaryCount">0</div>
+        <div class="overview-caption">ekip üyesi panoda</div>
+        <div class="overview-rule" aria-hidden="true"><span id="overviewFill"></span></div>
+        <div class="overview-stats" aria-label="Görev özeti">
+          <span><i class="mini-dot active-dot" aria-hidden="true"></i><b id="activeCount">0</b> çalışıyor</span>
+          <span><i class="mini-dot done-dot" aria-hidden="true"></i><b id="doneCount">0</b> tamamladı</span>
+        </div>
+      </section>
+    </section>
+
+    <section class="assignment-panel" aria-labelledby="currentTask">
+      <div>
+        <p class="assignment-kicker">GÜNCEL İŞ</p>
+        <h2 class="assignment-title" id="currentTask">Yeni görev bekleniyor</h2>
+        <p class="assignment-detail" id="currentTaskDetail">Yeni bir iş verdiğinde burada görünecek.</p>
+      </div>
+      <div class="assignment-meta">
+        <div><span class="assignment-status" id="currentTaskStatus" data-status="waiting">Bekliyor</span><span class="assignment-updated" id="currentTaskUpdated">Henüz görev yok</span></div>
+      </div>
+    </section>
+
+    <section class="office-section" aria-labelledby="officeTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CANLI OFİS <span class="room-number">· KAT 01</span></p>
+          <h2 id="officeTitle">Ekip Ofisi</h2>
+        </div>
+        <p class="refresh-note"><span class="refresh-symbol" aria-hidden="true">↻</span> Durum 2 saniyede bir yenilenir</p>
+      </div>
+
+      <div class="office-room" id="officeRoom" aria-label="Ekip Ofisi canlı çalışma alanı">
+        <div class="room-top" aria-hidden="true">
+          <div class="window-row"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="room-sign"><span class="sign-mark">E</span><span>EKİP OFİSİ</span></div>
+          <div class="room-clock"><span class="clock-face"><i></i></span><span id="officeClock">YEREL OFİS</span></div>
+        </div>
+        <div class="room-decor decor-plant plant-left" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <div class="room-decor decor-plant plant-right" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <div class="floor-label floor-label-left" aria-hidden="true">ÇALIŞMA ALANI <span>01</span></div>
+        <div class="floor-label floor-label-right" aria-hidden="true"><span class="floor-live"></span> CANLI DURUM</div>
+        <div class="workstations" id="rosterGrid" role="region" aria-label="Ekip üyeleri ve görevleri" aria-live="polite" aria-busy="true">
+          <p class="roster-loading">Ekip durumu yükleniyor…</p>
+        </div>
+        <div class="room-bottom" aria-hidden="true"><span>CODEX · ÇALIŞMA ALANI</span><span class="floor-path"></span><span>YEREL <b>CANLI</b></span></div>
+      </div>
+      <p class="source-note">Codex güncel görev bilgisini <code>status.json</code> dosyasına yazar; açık panel bu değişiklikleri iki saniyede bir gösterir.</p>
+    </section>
+
+    <section class="history-section" aria-labelledby="historyTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">GÖREV GEÇMİŞİ</p><h2 id="historyTitle">Son tamamlanan işler</h2></div>
+      </div>
+      <div class="history-list" id="taskHistory" aria-live="polite"><p class="history-empty">Tamamlanan işler burada birikecek.</p></div>
+    </section>
+
+    <footer>
+      <span>EKİP OFİSİ <i aria-hidden="true">·</i> BU BİLGİSAYARDA ÇALIŞIYOR</span>
+      <span><span class="footer-pulse" aria-hidden="true"></span> Son eşitleme <b id="footerSync">-</b></span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

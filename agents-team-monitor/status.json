@@ -1,0 +1,31 @@
+{
+  "project": "Örnek proje",
+  "pollIntervalMs": 2000,
+  "currentTask": "Yerel görev takibi",
+  "taskDetail": "Bu dosyayı kendi görev ve ajan bilgilerinle güncelleyebilirsin.",
+  "taskStatus": "working",
+  "updatedAt": "2027-01-01T00:00:00+03:00",
+  "taskHistory": [],
+  "members": [
+    {
+      "initials": "KR",
+      "status": "working",
+      "detail": "Görevi yürütüyor.",
+      "role": "Koordinatör",
+      "name": "Koordinatör",
+      "progress": 50,
+      "task": "Görevi planlamak",
+      "id": "coordinator"
+    },
+    {
+      "initials": "AG",
+      "status": "waiting",
+      "detail": "Yeni görev bekliyor.",
+      "role": "Uygulama ajanı",
+      "name": "Ajan 1",
+      "progress": 0,
+      "task": "Yeni görev beklemek",
+      "id": "agent-1"
+    }
+  ]
+}

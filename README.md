@@ -23,3 +23,14 @@ Eklenti, SCORM oynatıcısının sayfada tuttuğu soru ve seçenek verilerini ku
 Eklentiyi durdurmak için `chrome://extensions` sayfasından devre dışı bırakabilir veya kaldırabilirsiniz.
 
 Son videoda mevcut videonun yanında `Tamamlandı` ve müfredatta `%100` göründüğünde ana sayfaya döner ve rastgele başka bir eğitimi açar.
+
+## Yerel ekip takip paneli
+
+`team-monitor` klasöründe, çalışan ajanları ve görev ilerlemesini yerel ağ dışına çıkmadan gösteren animasyonlu takip paneli bulunur.
+
+1. Bilgisayarında Node.js kurulu olduğundan emin ol.
+2. `team-monitor/start.bat` dosyasına çift tıkla.
+3. Açılan paneli `http://127.0.0.1:8765` adresinden görüntüle.
+4. Görev, ilerleme ve ekip bilgilerini `team-monitor/status.json` dosyasından güncelle.
+
+Panel yalnızca `127.0.0.1` üzerinde çalışır, harici servislere bağlanmaz ve verileri iki saniyede bir yeniler. Örnek durum dosyasındaki bilgileri kendi ajan adların ve görevlerinle değiştirebilirsin.
